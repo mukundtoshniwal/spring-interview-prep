@@ -5,7 +5,7 @@ import com.example.practiceBoot.enums.Status;
 
 import java.math.BigDecimal;
 
-record PaymentResponse(
+public record PaymentResponse(
         String id,
         String externalReference,
         BigDecimal amount,
