@@ -3,6 +3,7 @@ package com.example.practiceBoot.controller;
 import com.example.practiceBoot.model.PaymentRequest;
 import com.example.practiceBoot.model.PaymentResponse;
 import com.example.practiceBoot.service.PaymentService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -15,7 +16,7 @@ public class PaymentController {
     }
 
     @PostMapping("/payment-requests")
-    public PaymentResponse processPayment(@RequestBody PaymentRequest paymentRequest){
+    public PaymentResponse processPayment(@Valid @RequestBody PaymentRequest paymentRequest){
         return paymentService.processPayment(paymentRequest);
     }
 
