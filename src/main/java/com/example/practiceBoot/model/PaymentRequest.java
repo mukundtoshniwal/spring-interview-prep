@@ -8,10 +8,12 @@ import java.math.BigDecimal;
 public record PaymentRequest(
         @NotBlank
         @NotNull
+        @NotEmpty
         String externalReference,
         @Positive
-        @Digits(integer = 6, fraction = 2)
+        @Digits(integer = 10, fraction = 2)
         @Positive
+        @NotNull
         BigDecimal amount,
         CurrencyCode currency) {
 }
