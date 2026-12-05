@@ -12,4 +12,9 @@ public record PaymentResponse(
         CurrencyCode currency,
         Status status
 ) {
+    public static PaymentResponse from (Payment payment) {
+        return new PaymentResponse(payment.getId(), payment.getExternalReference(),
+                payment.getAmount(), payment.getCurrency(), payment.getStatus());
+    }
+
 }

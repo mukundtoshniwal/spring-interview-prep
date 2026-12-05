@@ -9,17 +9,16 @@ import org.springframework.stereotype.Service;
 @Service
 public class PaymentService {
 
-    private PaymentRepository paymentRepository;
+    private final PaymentRepository paymentRepository;
 
     public PaymentService(PaymentRepository paymentRepository) {
         this.paymentRepository = paymentRepository;
     }
 
-    public PaymentResponse processPayment(PaymentRequest paymentRequest) {
+    public PaymentResponse createPayment(PaymentRequest paymentRequest) {
         Payment payment = new Payment(paymentRequest.externalReference(), paymentRequest.amount(), paymentRequest.currency());
         paymentRepository.savePayment(payment);
-        PaymentResponse paymentResponse = new PaymentResponse(payment);
-        return paymentResponse;
+        return PaymentResponse.from(payment);
     }
 
     public PaymentResponse getPayment(String id) {

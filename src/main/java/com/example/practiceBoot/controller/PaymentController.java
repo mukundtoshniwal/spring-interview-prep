@@ -17,7 +17,7 @@ public class PaymentController {
 
     @PostMapping("/payment-requests")
     public PaymentResponse processPayment(@Valid @RequestBody PaymentRequest paymentRequest){
-        return paymentService.processPayment(paymentRequest);
+        return paymentService.createPayment(paymentRequest);
     }
 
     @GetMapping("/payment-requests/{id}")
