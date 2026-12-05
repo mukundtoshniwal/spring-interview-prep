@@ -1,10 +1,13 @@
 package com.example.practiceBoot.service;
 
+import com.example.practiceBoot.exceptions.PaymentNotFoundException;
 import com.example.practiceBoot.model.Payment;
 import com.example.practiceBoot.model.PaymentRequest;
 import com.example.practiceBoot.model.PaymentResponse;
 import com.example.practiceBoot.repository.PaymentRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class PaymentService {
@@ -22,6 +25,11 @@ public class PaymentService {
     }
 
     public PaymentResponse getPayment(String id) {
-        return paymentRepository.getPaymentById(id);
+        Optional<Payment> paymentOptional = paymentRepository.getPaymentById(id);
+        if(paymentOptional.isEmpty()){
+            throw new PaymentNotFoundException();
+        }
+        Payment payment = paymentOptional.get();
+        return PaymentResponse.from(payment);
     }
 }
