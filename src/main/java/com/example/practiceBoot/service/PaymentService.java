@@ -22,6 +22,6 @@ public class PaymentService {
     }
 
     public PaymentResponse getPayment(String id) {
-        return null;
+        return paymentRepository.getPaymentById(id);
     }
 }

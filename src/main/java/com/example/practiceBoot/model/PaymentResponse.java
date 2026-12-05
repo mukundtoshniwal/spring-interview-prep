@@ -4,9 +4,10 @@ import com.example.practiceBoot.enums.CurrencyCode;
 import com.example.practiceBoot.enums.Status;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public record PaymentResponse(
-        String id,
+        UUID id,
         String externalReference,
         BigDecimal amount,
         CurrencyCode currency,

@@ -9,23 +9,23 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class Payment {
-        private final String id;
+        private final UUID id;
         private final String externalReference;
         private final BigDecimal amount;
         private final CurrencyCode currency;
         private Status status;
-        private final LocalDateTime createdTime;
+        private final Instant createdTime;
 
     public Payment(String externalReference, BigDecimal amount, CurrencyCode currency) {
-        this.id = UUID.randomUUID().toString();
+        this.id = UUID.randomUUID();
         this.externalReference = externalReference;
         this.amount = amount;
         this.currency = currency;
         this.status=Status.CREATED;
-        createdTime = LocalDateTime.now();
+        createdTime = Instant.now();
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -49,7 +49,7 @@ public class Payment {
         this.status = status;
     }
 
-    public LocalDateTime getCreatedTime() {
+    public Instant getCreatedTime() {
         return createdTime;
     }
 }
