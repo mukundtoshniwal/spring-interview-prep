@@ -13,9 +13,11 @@ public class FxProviderClient {
         this.fxRestClient = fxRestClient;
     }
 
-    public FxProviderResponse callFxService(){
-        fxRestClient.get().exchange((clientRequest, clientResponse) -> {
-            clientResponse.getBody();
-        })
+    public FxProviderResponse callFxService() {
+        return fxRestClient.get().uri(uriBuilder -> uriBuilder.path("/rates").queryParam("base", "GBP")
+                .queryParam("target", "USD")
+                .build())
+                .retrieve()
+                .body(FxProviderResponse.class);
     }
 }
