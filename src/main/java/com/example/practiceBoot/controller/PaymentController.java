@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @RestController
 public class PaymentController {
 
@@ -23,7 +25,7 @@ public class PaymentController {
     }
 
     @GetMapping("/payment-requests/{id}")
-    public PaymentResponse getPaymentById(@PathVariable String id){
+    public PaymentResponse getPaymentById(@PathVariable UUID id){
         return paymentService.getPayment(id);
     }
 }

@@ -8,6 +8,7 @@ import com.example.practiceBoot.repository.PaymentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class PaymentService {
@@ -24,8 +25,8 @@ public class PaymentService {
         return PaymentResponse.from(payment);
     }
 
-    public PaymentResponse getPayment(String id) {
-        Optional<Payment> paymentOptional = paymentRepository.getPaymentById(id);
+    public PaymentResponse getPayment(UUID id) {
+        Optional<Payment> paymentOptional = paymentRepository.getPaymentById(id.toString());
         if(paymentOptional.isEmpty()){
             throw new PaymentNotFoundException();
         }
