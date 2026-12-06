@@ -4,6 +4,8 @@ import com.example.practiceBoot.model.PaymentRequest;
 import com.example.practiceBoot.model.PaymentResponse;
 import com.example.practiceBoot.service.PaymentService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,8 +18,8 @@ public class PaymentController {
     }
 
     @PostMapping("/payment-requests")
-    public PaymentResponse processPayment(@Valid @RequestBody PaymentRequest paymentRequest){
-        return paymentService.createPayment(paymentRequest);
+    public ResponseEntity<PaymentResponse> processPayment(@Valid @RequestBody PaymentRequest paymentRequest){
+        return ResponseEntity.status(HttpStatus.CREATED).body(paymentService.createPayment(paymentRequest));
     }
 
     @GetMapping("/payment-requests/{id}")
