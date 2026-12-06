@@ -1,14 +1,13 @@
 package com.example.practiceBoot.exceptions;
 
-import com.example.practiceBoot.model.PaymentErrorResponse;
+import com.example.practiceBoot.model.ValidationError;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
-import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+
+import java.util.List;
 
 @ControllerAdvice
 public class ExceptionResolver {
@@ -20,9 +19,25 @@ public class ExceptionResolver {
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ProblemDetail handlePValidationException(MethodArgumentNotValidException exception){
+    public ProblemDetail handleValidationException(
+            MethodArgumentNotValidException exception) {
 
-        FieldError fieldError = exception.getFieldError();
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, fieldError.getDefaultMessage());
+        List<ValidationError> errors = exception.getFieldErrors()
+                .stream()
+                .map(error -> new ValidationError(
+                        error.getField(),
+                        error.getDefaultMessage()
+                ))
+                .toList();
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "Request validation failed"
+        );
+
+        problem.setProperty("code", "VALIDATION_FAILED");
+        problem.setProperty("errors", errors);
+
+        return problem;
     }
 }
