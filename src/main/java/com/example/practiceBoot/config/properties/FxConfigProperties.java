@@ -8,6 +8,6 @@ import java.time.Duration;
 public record FxConfigProperties (
 
     String baseUrl,
-    Duration connectTimout,
-    Duration readTimout
+    Duration connectTimeout,
+    Duration readTimeout
 ){}

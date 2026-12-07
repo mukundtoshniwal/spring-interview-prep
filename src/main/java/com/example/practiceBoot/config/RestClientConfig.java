@@ -1,13 +1,10 @@
 package com.example.practiceBoot.config;
 
 import com.example.practiceBoot.config.properties.FxConfigProperties;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
-
-import javax.sql.PooledConnectionBuilder;
 
 @Configuration
 public class RestClientConfig {
@@ -21,8 +18,8 @@ public class RestClientConfig {
     @Bean
     public RestClient fxRestClient(RestClient.Builder restClientBuilder){
         SimpleClientHttpRequestFactory simpleClientHttpRequestFactory = new SimpleClientHttpRequestFactory();
-        simpleClientHttpRequestFactory.setReadTimeout(fxConfigProperties.readTimout());
-        simpleClientHttpRequestFactory.setConnectTimeout(fxConfigProperties.connectTimout());
+        simpleClientHttpRequestFactory.setReadTimeout(fxConfigProperties.readTimeout());
+        simpleClientHttpRequestFactory.setConnectTimeout(fxConfigProperties.connectTimeout());
         return restClientBuilder.baseUrl(fxConfigProperties.baseUrl())
                 .requestFactory(simpleClientHttpRequestFactory).build();
     }

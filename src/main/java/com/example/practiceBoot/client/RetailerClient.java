@@ -14,7 +14,7 @@ public class RetailerClient {
 
     public PriceQuote callB(String productId) {
         delay(500);
-        return new PriceQuote("B", new BigDecimal("110.00"));
+        throw new IllegalStateException("Retailer B unavailable");
     }
 
     public PriceQuote callC(String productId) {
