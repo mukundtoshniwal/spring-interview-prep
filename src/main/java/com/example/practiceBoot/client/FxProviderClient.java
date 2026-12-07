@@ -5,6 +5,8 @@ import com.example.practiceBoot.model.FxProviderResponse;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
+import java.util.concurrent.CompletableFuture;
+
 @Component
 public class FxProviderClient {
 
@@ -25,5 +27,5 @@ public class FxProviderClient {
                     }
                    return clientResponse.bodyTo(FxProviderResponse.class);
                 });
-    }
+            }
 }
