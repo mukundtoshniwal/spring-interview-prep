@@ -14,12 +14,12 @@ public class RetailerClient {
 
     public PriceQuote callB(String productId) {
         delay(500);
-        throw new IllegalStateException("Retailer B unavailable");
+        return new PriceQuote("B", new BigDecimal("110.00"));
     }
 
     public PriceQuote callC(String productId) {
-        delay(700);
-        return new PriceQuote("C", new BigDecimal("115.75"));
+        delay(5000);
+        return new PriceQuote("C", new BigDecimal("95.00"));
     }
 
     private void delay(long millis) {
